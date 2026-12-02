@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Halal Hähnchen Poster · Ehl-i Kebap</title>
+<meta name="description" content="Sechs Entwürfe für den A3 Aufsteller der Fleischerei: Freiland Maishähnchen aus Frankreich, halal geschlachtet.">
+<meta name="theme-color" content="#0E0C0B">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--kohle:#0E0C0B;--rot:#D71F26;--messing:#C9A15E;--creme:#F4EDE2;--grau:#a39687}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:var(--kohle);color:var(--creme);font-family:IT,system-ui,sans-serif;font-weight:500;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--messing);outline-offset:3px}
+#buehne{position:fixed;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#buehne:active{cursor:grabbing}
+.kopf{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top)) 20px 0;pointer-events:none;z-index:2}
+.kopf img{width:42px;height:auto}
+.kopf .t{font-family:Gloock;font-size:17px;line-height:1.1}
+.kopf .t small{display:block;font-family:IT;font-weight:700;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--messing);margin-top:3px}
+.kopf .r{margin-left:auto;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grau);text-align:right;font-weight:700}
+/* i Knopf hängt an einem Faden über dem vorderen Poster */
+#info{position:fixed;z-index:3;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;transition:opacity .25s,transform .25s}
+#info.weg{opacity:0;pointer-events:none;transform:translate(-50%,-8px)}
+#info button{width:44px;height:44px;border-radius:50%;background:var(--creme);color:var(--kohle);font-family:Gloock;font-size:22px;line-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:transform .2s,background .2s}
+#info button:hover{transform:scale(1.08);background:#fff}
+#info .faden{width:1px;background:linear-gradient(var(--creme),rgba(244,237,226,.25))}
+.unten{position:fixed;z-index:2;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;pointer-events:none}
+.unten .name{font-family:Gloock;font-size:clamp(18px,2.2vw,24px)}
+.unten .name span{font-family:IT;font-weight:700;font-size:11px;letter-spacing:.24em;color:var(--messing);vertical-align:3px;margin-right:10px}
+.nav{display:flex;align-items:center;gap:14px;pointer-events:auto}
+.nav button.pfeil{width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,237,226,.3);font-size:18px;line-height:1;transition:background .2s,border-color .2s}
+.nav button.pfeil:hover{background:rgba(244,237,226,.1);border-color:var(--creme)}
+.punkte{display:flex;gap:8px}
+.punkte button{width:8px;height:8px;border-radius:50%;background:rgba(244,237,226,.25);padding:0;transition:background .2s,width .2s}
+.punkte button[aria-current=true]{background:var(--messing);width:22px;border-radius:4px}
+.tipp{font-size:11px;color:#7d7266;letter-spacing:.08em}
+#flach{position:fixed;left:50%;transform:translateX(-50%);display:none;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.laedt{position:fixed;inset:0;display:grid;place-items:center;color:var(--grau);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+/* Infofenster */
+dialog{margin:auto;border:0;padding:0;background:#f7f1e7;color:#231d18;border-radius:14px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,6,5,.72);backdrop-filter:blur(4px)}
+dialog[open]{animation:auf .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes auf{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.fenster{display:grid;grid-template-columns:300px 1fr;max-height:calc(100dvh - 24px)}
+.fenster .bild{background:#e9dfd0;padding:22px;display:flex;align-items:flex-start}
+.fenster .bild img{width:100%;height:auto;border-radius:4px;box-shadow:0 10px 30px rgba(40,25,10,.3)}
+.fenster .text{padding:28px 30px 30px;overflow:auto}
+.zu{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;color:#231d18;font-size:22px;line-height:40px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.fenster .kl{font-weight:800;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rot)}
+.fenster h2{font-family:Gloock;font-weight:400;font-size:30px;line-height:1.1;margin:6px 40px 10px 0}
+.fenster p{font-size:15px;line-height:1.5;margin-bottom:10px;color:#3d342c}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+.knopf{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:2px solid #231d18;color:#231d18}
+.knopf.voll{background:var(--rot);border-color:var(--rot);color:#fff}
+.knopf small{font-weight:500;opacity:.8}
+.daten{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14px}
+.daten dt{color:#7a6f64}.daten dd{font-weight:700}
+h3{font-weight:800;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rot);margin:24px 0 8px}
+.quellen{list-style:none;font-size:14px}
+.quellen li{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #e4d9c8}
+.quellen b{font-family:Gloock;font-weight:400;font-size:18px;color:var(--rot)}
+.quellen small{display:block;color:#7a6f64;font-size:12px}
+.kasten{background:#fff;border-left:4px solid var(--messing);border-radius:6px;padding:14px 16px;margin-top:22px;font-size:14px;line-height:1.45}
+.kasten ol{padding-left:18px;margin-top:6px}
+.fusszeile{margin-top:18px;font-size:12px;color:#8a7f73}
+@media (max-width:720px){
+  .fenster{grid-template-columns:1fr;overflow:auto}
+  .fenster .bild{padding:16px 16px 0;justify-content:center}
+  .fenster .bild img{width:min(220px,60vw)}
+  .fenster .text{overflow:visible;padding:20px 18px 24px}
+  .kopf .r{display:none}
+  .tipp{display:none}
+}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}#info{transition:none}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <img src="logo_rund.svg" alt="Ehl-i Kebap">
+  <div class="t">Halal Freiland Maishähnchen<small>Poster A3 für die Fleischerei</small></div>
+  <div class="r">Entwurf zur Freigabe<br>Stand 02.12.2026</div>
+</header>
+
+<main id="buehne" role="region" aria-roledescription="Galerie" aria-label="Poster Entwürfe" tabindex="0"></main>
+<div class="laedt" id="laedt">Poster laden</div>
+<img id="flach" alt="">
+
+<div id="info" class="weg"><button type="button" aria-haspopup="dialog" aria-label="Infos zu diesem Poster">i</button><span class="faden"></span></div>
+
+<div class="unten" id="unten">
+  <div class="name" id="name" aria-live="polite"></div>
+  <div class="nav">
+    <button class="pfeil" type="button" id="zurueck" aria-label="Vorheriges Poster">←</button>
+    <div class="punkte" id="punkte"></div>
+    <button class="pfeil" type="button" id="weiter" aria-label="Nächstes Poster">→</button>
+  </div>
+  <div class="tipp">Wischen, seitlich klicken oder Pfeiltasten · i für alle Infos</div>
+</div>
+
+<dialog id="fenster" aria-labelledby="ftitel">
+  <div class="fenster">
+    <div class="bild"><img id="fbild" alt=""></div>
+    <div class="text">
+      <div class="kl" id="fnr"></div>
+      <h2 id="ftitel"></h2>
+      <p id="ftext"></p>
+      <div class="knoepfe">
+        <a class="knopf voll" id="fpdf" download>PDF für die Druckerei <small>druckfertig</small></a>
+        <a class="knopf" id="fjpg" download>Bild JPG <small>300 dpi</small></a>
+      </div>
+      <dl class="daten">
+        <dt>Format</dt><dd>A3 hoch, 297 × 420 mm</dd>
+        <dt>Beschnitt</dt><dd>3 mm rundum (Datei 303 × 426 mm)</dd>
+        <dt>Auflösung</dt><dd>300 dpi, Schriften eingebettet</dd>
+        <dt>Einsatz</dt><dd>Aufsteller, Kundenstopper oder Rahmen an der Theke</dd>
+      </dl>
+      <h3>Woher die Angaben kommen</h3>
+      <ul class="quellen">
+        <li><b>56 Tage</b><span>Langsam wachsende Rasse, Aufzucht mindestens 56 Tage<small>Nature &amp; Respect, Freiland Maishähnchen</small></span></li>
+        <li><b>1 m²</b><span>Mindestens die Hälfte des Lebens im Freien, mindestens 1 m² Auslauf je Hähnchen<small>Nature &amp; Respect</small></span></li>
+        <li><b>13 / m²</b><span>Höchstens 13 Tiere pro m² im Stall, Strohballen und Picksteine<small>Nature &amp; Respect</small></span></li>
+        <li><b>70 %</b><span>Rein pflanzliches Futter, mindestens 70 % Getreide, Mais für die goldgelbe Haut<small>Nature &amp; Respect</small></span></li>
+        <li><b>Halal</b><span>Von Hand geschlachtet nach islamischem Ritus, Halal Marke seit 1990<small>Medina (SNV, LDC Gruppe)</small></span></li>
+        <li><b>Frankreich</b><span>Geboren, aufgezogen und geschlachtet in Frankreich<small>Auguste Lambert und Medina</small></span></li>
+      </ul>
+      <div class="kasten"><strong>Vor dem Druck kurz bestätigen</strong>
+        <ol>
+          <li>Das Freiland Maishähnchen an der Theke ist auch halal geschlachtet (Freiland Zahlen von Nature &amp; Respect, Halal von Medina).</li>
+          <li>Sollen Pute und Ente aus dem Halal Sortiment mit aufs Poster?</li>
+          <li>Lieferanten erscheinen als Schrift. Echte Logos gerne von LDC anfordern, dann setzen wir sie ein.</li>
+        </ol>
+      </div>
+      <p class="fusszeile">Entwurf von Shuto Crew für Ehl-i Kebap · Fotos der Hühner und Hähnchen sind KI Visualisierungen</p>
+    </div>
+  </div>
+  <button class="zu" type="button" id="zu" aria-label="Infofenster schließen">×</button>
+</dialog>
+
+<script type="module">
+import { warpGalerie, stageUnit, CARD } from "./warp.js";
+const V = [
+  ["v1", "Zeit zum Wachsen", "#C9A15E", "Der erste Entwurf: Foto der Hühner auf der Wiese, große Überschrift, sechs Fakten in Karten, unten Geschmack und Herkunft."],
+  ["v2", "Frisch an der Theke", "#D71F26", "Wie eine Speisekarte: links Titel und Fakten auf hellem Papier, rechts auf Schwarz die fünf Teile vom Maishähnchen als Teller mit Namen."],
+  ["v3", "Langsam.", "#D71F26", "Ein großes rotes Wort hinter dem ganzen Maishähnchen. Ruhig, viel Luft, wenig Text, die Fakten klein darunter."],
+  ["v4", "Frei Land Halal", "#E0301E", "Laut und plakativ in Ehl-i Rot: riesige Schrift, Text im Blocksatz, goldener Halal Sticker und ein Hähnchen frisch vom Grill."],
+  ["v5", "Halal im Bogen", "#C9A15E", "Elegant und warm: das Hähnchen in einem goldenen Bogen, arabische Schrift حلال, geometrisches Muster, Halal in Schreibschrift."],
+  ["v6", "Draußen groß geworden", "#C9A15E", "Ein Foto über die ganze Fläche, darauf modern gesetzt: große Schrift oben, die Hühner im Gras, die Zahlen als Leiste unten."],
+];
+const $ = (id) => document.getElementById(id);
+const buehne = $("buehne"), info = $("info"), unten = $("unten"), flach = $("flach"), fenster = $("fenster");
+let index = Math.max(0, V.findIndex((v) => "#" + v[0] === location.hash));
+let galerie = null;
+
+V.forEach(([id, titel], i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", `Version ${i + 1}: ${titel}`);
+  b.onclick = () => (galerie ? galerie.go(i) : zeige(i));
+  $("punkte").append(b);
+});
+
+function zeige(i) {
+  index = i;
+  const [id, titel] = V[i];
+  $("name").innerHTML = `<span>${String(i + 1).padStart(2, "0")} / 06</span>${titel}`;
+  [...$("punkte").children].forEach((b, j) => b.setAttribute("aria-current", j === i));
+  history.replaceState(null, "", "#" + id);
+  if (!galerie) { flach.src = `img/${id}_1500.jpg`; flach.alt = `Poster Version ${i + 1}: ${titel}`; }
+}
+
+/* i Knopf und Unterzeile an die vordere Karte hängen */
+function anordnen() {
+  const w = innerWidth, h = innerHeight, u = stageUnit(w, h);
+  const halbH = (CARD.h / 2) * u, oben = h / 2 - halbH;
+  const faden = Math.max(14, Math.min(34, oben - 110));
+  info.style.left = w / 2 + "px";
+  info.style.top = oben - 44 - faden + "px";
+  info.querySelector(".faden").style.height = faden + "px";
+  unten.style.top = h / 2 + halbH + Math.max(14, Math.min(28, (h - (h / 2 + halbH)) * 0.15)) + "px";
+  flach.style.width = CARD.w * u + "px";
+  flach.style.top = oben + "px";
+}
+addEventListener("resize", anordnen);
+anordnen();
+
+function oeffne() {
+  const [id, titel, , text] = V[index];
+  $("fnr").textContent = `Version ${index + 1} von 6`;
+  $("ftitel").textContent = titel;
+  $("ftext").textContent = text;
+  $("fbild").src = `img/${id}_900.jpg`;
+  $("fbild").alt = `Poster Version ${index + 1}: ${titel}`;
+  $("fpdf").href = `druck/Ehli_Halal_Poster_A3_${id}.pdf`;
+  $("fjpg").href = `druck/Ehli_Halal_Poster_A3_${id}.jpg`;
+  fenster.showModal();
+}
+info.querySelector("button").onclick = oeffne;
+$("zu").onclick = () => fenster.close();
+fenster.addEventListener("click", (e) => { if (e.target === fenster) fenster.close(); });
+$("weiter").onclick = () => (galerie ? galerie.next() : zeige((index + 1) % 6));
+$("zurueck").onclick = () => (galerie ? galerie.prev() : zeige((index + 5) % 6));
+addEventListener("keydown", (e) => {
+  if (fenster.open) return;
+  if (e.key === "ArrowRight") $("weiter").click();
+  if (e.key === "ArrowLeft") $("zurueck").click();
+  if (e.key === "i" || e.key === "Enter" && document.activeElement === buehne) oeffne();
+});
+
+const bilder = await Promise.all(V.map(([id]) => new Promise((ok) => {
+  const im = new Image();
+  im.onload = () => ok(im);
+  im.onerror = () => ok(null);
+  im.src = `img/${id}_1500.jpg`;
+})));
+$("laedt").remove();
+if (bilder.every(Boolean)) {
+  galerie = warpGalerie(buehne, {
+    images: bilder, glows: V.map((v) => v[2]), background: "#0E0C0B", warp: 0.6, start: index,
+    onChange: zeige,
+    onMotion: (bewegt) => info.classList.toggle("weg", bewegt),
+    onFront: oeffne,
+  });
+}
+if (!galerie) flach.style.display = "block";
+zeige(index);
+info.classList.remove("weg");
+V.forEach(([id]) => { const im = new Image(); im.src = `img/${id}_900.jpg`; });
+</script>
+</body>
+</html>
